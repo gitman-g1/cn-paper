@@ -1,0 +1,252 @@
+\documentclass[
+  UTF8,
+  a4paper,
+  11pt,
+  fontset=fandol
+]{ctexart}
+
+% ==================== 页面与版心 ====================
+\usepackage[
+  left=2.6cm,
+  right=2.6cm,
+  top=2.5cm,
+  bottom=2.5cm
+]{geometry}
+
+% ==================== 数学 ====================
+\usepackage{amsmath,amssymb,mathtools,amsthm}
+
+% ==================== 图表 ====================
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage{subcaption}
+
+% ==================== 列表、代码与摘要缩进 ====================
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{changepage}
+
+% ==================== 链接 ====================
+\usepackage[
+  colorlinks=true,
+  linkcolor=black,
+  urlcolor=blue,
+  citecolor=black
+]{hyperref}
+
+% ==================== 页眉页脚 ====================
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small 论文短标题}
+\fancyhead[R]{\small 张三}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\headheight}{14pt}
+
+% ==================== 正文格式 ====================
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0pt}
+\linespread{1.25}
+\setlist{nosep,leftmargin=2em}
+
+% 标题层级更接近期刊排版
+\ctexset{
+  section={
+    format=\large\bfseries,
+    beforeskip=1.5ex plus 0.5ex minus 0.2ex,
+    afterskip=0.8ex
+  },
+  subsection={
+    format=\normalsize\bfseries,
+    beforeskip=1.2ex plus 0.4ex minus 0.2ex,
+    afterskip=0.5ex
+  }
+}
+
+% ==================== 文档信息 ====================
+\newcommand{\papertitle}{课程论文标题}
+\newcommand{\paperauthor}{张三}
+\newcommand{\paperaffiliation}{某某大学某某学院，某市 000000；E-mail: example@example.com}
+\newcommand{\paperdate}{2026年7月}
+
+% 自定义期刊式标题：作者和单位信息压缩为一行小字
+\makeatletter
+\renewcommand{\maketitle}{%
+  \begin{center}
+    \vspace*{-1.2em}
+    {\LARGE\bfseries \papertitle\par}
+    \vspace{0.8em}
+    {\small \paperauthor\quad（\paperaffiliation）\par}
+    \vspace{0.35em}
+    {\footnotesize \paperdate\par}
+  \end{center}
+  \vspace{0.8em}
+}
+\makeatother
+
+% 摘要宽度窄于正文，两侧各缩进 2.0 cm
+\newenvironment{journalabstract}{%
+  \begin{adjustwidth}{2.0cm}{2.0cm}
+  \small
+  \noindent\textbf{摘要：}\ignorespaces
+}{%
+  \par
+  \end{adjustwidth}
+  \vspace{0.4em}
+}
+
+\newcommand{\keywords}[1]{%
+  \begin{adjustwidth}{2.0cm}{2.0cm}
+  \small\noindent\textbf{关键词：}#1
+  \end{adjustwidth}
+  \vspace{0.8em}
+}
+
+% ==================== 定理与证明环境 ====================
+\newtheoremstyle{problemstyle}
+  {0.8em}
+  {0.5em}
+  {\normalfont}
+  {}
+  {\bfseries}
+  {}
+  {0.5em}
+  {}
+\theoremstyle{problemstyle}
+\newtheorem{problem}{问题}
+
+\newenvironment{solution}
+  {\par\noindent\textbf{解：}\ }
+  {\hfill$\square$\par}
+
+\newenvironment{proofcustom}
+  {\par\noindent\textbf{证明：}\ }
+  {\hfill$\square$\par}
+
+% ==================== 代码样式 ====================
+\lstset{
+  basicstyle=\ttfamily\small,
+  numbers=left,
+  numberstyle=\tiny,
+  frame=single,
+  breaklines=true,
+  columns=fullflexible,
+  keepspaces=true,
+  showstringspaces=false,
+  tabsize=4
+}
+
+% 参考文献标题
+\renewcommand{\refname}{参考文献}
+
+\begin{document}
+
+\maketitle
+
+\begin{journalabstract}
+本文给出一个适用于中文课程论文或一般学术论文的排版示例。文档采用紧凑的期刊式标题信息、窄于正文的摘要区域，并按照引言、方法、结果与讨论、结论、致谢和参考文献的结构组织内容。作者可在此处简要说明研究背景、研究方法、主要结果及结论，通常以不超过一页为宜。
+\end{journalabstract}
+
+\keywords{课程论文；期刊排版；中文 \LaTeX；学术写作}
+
+\section{引言}
+
+引言用于说明研究背景、问题来源、研究意义以及本文的主要工作。正文首段通常不需要额外的空行，段落之间依靠首行缩进区分。引用文献时可使用“已有研究表明\cite{lamport1994latex}”这样的形式。
+
+本文以简单数学问题为例，展示公式、图、表和代码在论文结构中的基本排版方式。
+
+\section{方法}
+
+本节应描述研究对象、理论模型、实验设计、数据来源、计算方法或实现流程，使读者能够理解并复现研究过程。
+
+\subsection{数学模型}
+
+设函数
+\[
+  f(x)=x^2+2x+1.
+\]
+通过配方法可将其改写为
+\begin{equation}
+  f(x)=(x+1)^2.
+  \label{eq:square}
+\end{equation}
+式\eqref{eq:square}给出了后续分析所需的等价形式。
+
+另一个积分示例为
+\begin{equation}
+  \int_0^1 x^2\,\mathrm{d}x=\frac{1}{3}.
+  \label{eq:integral}
+\end{equation}
+
+\subsection{图表与程序实现}
+
+图片可统一放入项目的 \texttt{figures} 文件夹，并按下述方式插入：
+
+\begin{figure}[H]
+  \centering
+  % \includegraphics[width=0.70\textwidth]{figures/example.png}
+  \fbox{\rule{0pt}{4.2cm}\rule{0.68\textwidth}{0pt}}
+  \caption{示例图片占位框}
+  \label{fig:example}
+\end{figure}
+
+计算程序示例如下：
+
+\begin{lstlisting}[language=Python, caption={平方函数的 Python 实现}, label={lst:square}]
+def square(x: float) -> float:
+    return x ** 2
+
+print(square(4))
+\end{lstlisting}
+
+\section{结果与讨论}
+
+由式\eqref{eq:square}可知，当 $x=-1$ 时，函数取得最小值
+\[
+  f_{\min}=0.
+\]
+该结果说明，配方法能够直接揭示二次函数的极值位置及极值大小。
+
+表\ref{tab:results}给出一组示例实验数据。正式论文中应在本节报告核心结果，并结合理论预期、已有研究和误差来源展开讨论，而不应只重复表格或图片中的数值。
+
+\begin{table}[H]
+  \centering
+  \caption{示例实验结果}
+  \label{tab:results}
+  \begin{tabular}{ccc}
+    \toprule
+    编号 & 测量值 & 误差 \\
+    \midrule
+    1 & 10.2 & 0.1 \\
+    2 & 10.4 & 0.2 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+从表\ref{tab:results}可以看出，两次测量结果较为接近，但第二次测量的不确定性略大。实际写作时还应解释差异是否具有统计意义，并说明研究限制。
+
+\section{结论}
+
+本文展示了一个中文期刊式 \LaTeX{} 论文模板。模板使用单行小字号作者信息、两侧缩进的摘要区域，并按照标准论文结构组织正文。使用时应将示例内容替换为实际研究内容，同时补充准确的图表、数据、方法说明和文献引用。
+
+\section*{致谢}
+\addcontentsline{toc}{section}{致谢}
+感谢指导教师、合作者或资助机构对本工作的支持。若无致谢内容，可删除本节。
+
+\phantomsection
+\addcontentsline{toc}{section}{参考文献}
+\begin{thebibliography}{99}
+
+\bibitem{lamport1994latex}
+Lamport L. \textit{LaTeX: A Document Preparation System}. 2nd ed. Addison-Wesley, 1994.
+
+\bibitem{knuth1984texbook}
+Knuth D E. \textit{The TeXbook}. Addison-Wesley, 1984.
+
+\end{thebibliography}
+
+\end{document}
